@@ -8,9 +8,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <style>
-        /* 1. CORE DESIGN SYSTEM (Minimalismo Humanizado)
-           Inspirado nos slides originais: Paleta Chocolate (#3E231D) e Creme (#F4EFEA)
-        */
         :root {
             --bg-base: #F4EFEA;
             --bg-alt: #FAF6F0;
@@ -38,8 +35,6 @@
 
         section { padding: 120px 0; scroll-margin-top: var(--nav-height); }
 
-        /* 2. NAVBAR FIXA (Efeito Vidro / Blur Premium)
-        */
         .navbar {
             position: fixed; top: 0; left: 0; width: 100%; height: var(--nav-height);
             background-color: rgba(244, 239, 234, 0.85); backdrop-filter: blur(15px);
@@ -63,22 +58,13 @@
         }
         .btn-nav-order:hover { transform: translateY(-2px); }
 
-        /* 3. SEÇÃO PRINCIPAL (Apresentação & Banner Inicial)
-        */
         .hero { min-height: 90vh; display: flex; align-items: center; padding-top: 150px; }
-
         .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 80px; align-items: center; }
-
         .hero-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 3px; color: var(--brand-rose); font-weight: 600; margin-bottom: 20px; display: block; }
-
         .hero h1 { font-family: var(--font-display); font-size: 4.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -2px; }
-
         .hero p { font-size: 1.2rem; line-height: 1.6; opacity: 0.8; margin-bottom: 45px; max-width: 500px; }
 
-        /* 4. MASCOTE INTERATIVO (Olhos Dinâmicos)
-        */
         .mascot-wrapper { position: relative; width: 280px; height: 280px; margin: 0 auto; animation: float 5s ease-in-out infinite; }
-
         @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
 
         .brigadeiro-body { 
@@ -91,23 +77,18 @@
         .eye-left { left: 60px; } .eye-right { right: 60px; }
         .pupil { width: 15px; height: 15px; background: #261310; border-radius: 50%; position: absolute; transition: 0.05s ease-out; }
         .pupil::after { content: ''; width: 5px; height: 5px; background: white; border-radius: 50%; position: absolute; top: 3px; left: 3px; }
-
         .smile { width: 30px; height: 15px; border: 4px solid white; border-top: 0; border-radius: 0 0 30px 30px; position: absolute; top: 125px; left: 110px; }
 
-        /* 5. HISTÓRIA & CONCEITO (Resumo dos Slides)
-        */
         .story-section { background: var(--white); border-radius: 50px 50px 0 0; }
         .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
         .story-title h2 { font-family: var(--font-display); font-size: 3rem; line-height: 1.2; margin-bottom: 20px; }
         .story-content p { font-size: 1.1rem; line-height: 1.8; opacity: 0.8; margin-bottom: 25px; }
         .signature { font-family: var(--font-display); font-style: italic; color: var(--brand-rose); font-size: 1.2rem; }
 
-        /* 6. VITRINE DE PRODUTOS SECUNDÁRIA (Catálogo + Checkout)
-        */
         .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
         .card { background: var(--bg-alt); border-radius: 20px; overflow: hidden; border: 1px solid rgba(0,0,0,0.03); transition: 0.3s; display: flex; flex-direction: column; justify-content: space-between; }
         .card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
-        .card-img { height: 250px; background: #e2d8cf; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .card-img { height: 280px; background: #e2d8cf; display: flex; align-items: center; justify-content: center; overflow: hidden; }
         .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
         .card:hover .card-img img { transform: scale(1.05); }
         .card-body { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
@@ -119,7 +100,6 @@
         .qty-btn:hover { background: #e8ded4; }
         .qty-num { font-weight: 600; width: 30px; text-align: center; }
 
-        /* painel do carrinho */
         .cart-panel { background: var(--brand-chocolate); color: var(--white); border-radius: 30px; padding: 50px; margin-top: 80px; }
         .cart-panel h2 { font-family: var(--font-display); font-size: 2.2rem; margin-bottom: 20px; }
         .cart-item { display: flex; justify-content: space-between; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 1.05rem; }
@@ -131,17 +111,18 @@
         .btn-wa { background: #25D366; color: white; }
         .btn-pix { background: #32B1A6; color: white; }
 
-        /* 7. MODAL DO PIX DINÂMICO CONECTADO COM O COBRADOR
-        */
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(38, 19, 16, 0.8); backdrop-filter: blur(10px); z-index: 2000; align-items: center; justify-content: center; }
-        .modal-box { background: white; padding: 50px; border-radius: 30px; text-align: center; max-width: 450px; width: 90%; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(38, 19, 16, 0.85); backdrop-filter: blur(10px); z-index: 2000; align-items: center; justify-content: center; }
+        .modal-box { background: white; padding: 40px; border-radius: 30px; text-align: center; max-width: 450px; width: 90%; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
         .close-modal { position: absolute; top: 20px; right: 25px; font-size: 1.8rem; cursor: pointer; opacity: 0.5; }
         .close-modal:hover { opacity: 1; }
-        .qr-placeholder { width: 240px; height: 240px; margin: 25px auto; border: 1px solid #eee; display: flex; align-items: center; justify-content: center; border-radius: 20px; padding: 10px; background: white; }
+        .qr-placeholder { width: 220px; height: 220px; margin: 15px auto; border: 1px solid #eee; display: flex; align-items: center; justify-content: center; border-radius: 20px; padding: 10px; background: white; }
         .qr-placeholder img { width: 100%; height: 100%; object-fit: contain; }
-        .pix-value-tag { font-size: 2rem; font-weight: 600; color: #32B1A6; margin-bottom: 5px; }
+        .pix-value-tag { font-size: 2.2rem; font-weight: 600; color: #32B1A6; margin-bottom: 5px; font-family: var(--font-display); }
+        .pix-copy-area { margin-top: 20px; background: var(--bg-alt); padding: 15px; border-radius: 15px; border: 1px solid rgba(0,0,0,0.05); }
+        .pix-key-input { width: 100%; padding: 12px; font-size: 0.8rem; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 10px; text-align: center; background: white; color: #555; outline: none; }
+        .btn-copy-pix { background: var(--brand-chocolate); color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: 0.2s; width: 100%; }
+        .btn-copy-pix:hover { background: #2a1612; }
 
-        /* Footer */
         .main-footer { padding: 50px 0; text-align: center; font-size: 0.85rem; opacity: 0.5; border-top: 1px solid rgba(0,0,0,0.05); background: var(--bg-alt); }
 
         @media (max-width: 768px) {
@@ -194,8 +175,8 @@
                     <h2>Muito mais que<br>uma sobremesa.</h2>
                 </div>
                 <div class="story-content">
-                    <p>A ideia de criar brigadeiros surgiu da vontade de oferecer doces que fossem muito mais do que apenas sobremesas comuns. Queríamos criar algo especial, criativo e inclusivo.</p>
-                    <p>Lapidamos receitas artesanais, incluindo opções sem lactose e diet (Não Diabético), para que momentos felizes pudessem ser compartilhados por todos, sem restrições.</p>
+                    <p>A ideia de criar brigadeiros surgiu da vontade de oferecer doces que fossem muito mais do que apenas sobremesas comuns. Queríamos criar algo especial, criativo e, acima de tudo, inclusivo.</p>
+                    <p>Lapidamos receitas artesanais, incluindo opções sem lactose e diet (Não Diabético), para que momentos felizes pudessem ser compartilhados por todos, sem qualquer tipo de restrição.</p>
                 
                 </div>
             </div>
@@ -206,12 +187,12 @@
                 <div style="text-align: center; margin-bottom: 60px;">
                     <span class="hero-label">O Menu Singular</span>
                     <h2 style="font-family: var(--font-display); font-size: 3rem;">Escolha sua Indulgência</h2>
-                    <p style="opacity: 0.6; margin-top: 10px;">Desconto de 20% aplicado automaticamente em lotes de 5 ou mais unidades.</p>
+                    <p style="opacity: 0.6; margin-top: 10px;">Desconto de 20% aplicado automaticamente ao escolher um lote de 5 ou mais unidades.</p>
                 </div>
 
                 <div class="product-grid">
                     <div class="card" data-id="negrinho" data-name="Negrinho" data-price="2.50">
-                        <div class="card-img"><img src="image_4.png" alt="Negrinho"></div>
+                        <div class="card-img"><img src="Brigadeiro.png" alt="Negrinho"></div>
                         <div class="card-body">
                             <h3>Negrinho</h3>
                             <div class="price-box">R$ 2,50 <small>/un</small></div>
@@ -224,7 +205,7 @@
                     </div>
 
                     <div class="card" data-id="beijinho" data-name="Beijinho" data-price="3.00">
-                        <div class="card-img"><img src="image_5.png" alt="Beijinho"></div>
+                        <div class="card-img"><img src="beijinho.png" alt="Beijinho"></div>
                         <div class="card-body">
                             <h3>Beijinho</h3>
                             <div class="price-box">R$ 3,00 <small>/un</small></div>
@@ -237,7 +218,7 @@
                     </div>
 
                     <div class="card" data-id="maracuja" data-name="Maracujá" data-price="4.00">
-                        <div class="card-img"><img src="image_6.png" alt="Maracujá"></div>
+                        <div class="card-img"><img src="maracuja.png" alt="Maracujá"></div>
                         <div class="card-body">
                             <h3>Maracujá</h3>
                             <div class="price-box">R$ 4,00 <small>/un</small></div>
@@ -262,8 +243,8 @@
                         </div>
                     </div>
 
-                    <div class="card" data-id="diet" data-name="Diet" data-price="5.50">
-                        <div class="card-img"><img src="https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=500&q=80" alt="Diet"></div>
+                    <div class="card" data-id="naodiabetico" data-name="Não Diabético" data-price="5.50">
+                        <div class="card-img"><img src="https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=500&q=80" alt="Não Diabético"></div>
                         <div class="card-body">
                             <h3>Não Diabético</h3>
                             <div class="price-box">R$ 5,50 <small>/un</small></div>
@@ -279,14 +260,14 @@
                 <div class="cart-panel" id="checkout">
                     <h2>Resumo do Pedido</h2>
                     <div id="cart-list" style="margin-top: 20px;">
-                        <p style="opacity: 0.5;">Aguardando sua indulgência...</p>
+                        <p style="opacity: 0.5;">Aguardando suas escolhas alimentares...</p>
                     </div>
                     <div class="total-display">Total a Pagar: R$ <span id="total-val">0,00</span></div>
                     <p id="discount-note" style="color: var(--brand-rose); font-weight: 600; margin-bottom: 30px; display: none;">🎉 Combo Ativado: Desconto de 20% incluído no lote!</p>
                     
                     <div class="checkout-buttons">
-                        <button class="btn-check btn-wa" id="wa-order">Confirmar no WhatsApp</button>
-                        <button class="btn-check btn-pix" id="pix-order">Liquidação via Pix</button>
+                        <button class="btn-check btn-wa" id="wa-order">Chamar no WhatsApp</button>
+                        <button class="btn-check btn-pix" id="pix-order">Pagar via Pix Agora</button>
                     </div>
                 </div>
             </div>
@@ -296,16 +277,20 @@
     <div class="modal" id="pix-modal">
         <div class="modal-box">
             <span class="close-modal" id="btn-close-modal">&times;</span>
-            <h3 style="font-family: var(--font-display); font-size: 1.8rem;">Checkout Pix</h3>
-            <p style="opacity: 0.7; font-size: 0.9rem; margin-top: 10px;">Escaneie o código QR para pagar o seu carrinho</p>
+            <h3 style="font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 5px;">Finalizar Pagamento</h3>
             
+            <p style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 10px;">Escaneie o código abaixo e digite o valor de:</p>
             <div class="pix-value-tag" id="modal-value-display">R$ 0,00</div>
             
             <div class="qr-placeholder">
-                <img id="qr-img-element" src="" alt="QR Code Pix do Pedido">
+                <img id="qr-img-element" src="QRcode.png" alt="QR Code Pix do Pedido">
             </div>
             
-            <p style="font-size: 0.85rem; opacity: 0.8; line-height: 1.5; padding: 0 10px;">A cobrança foi calculada com base no seu lote. Após o pagamento, mande o comprovante para agendamento.</p>
+            <div class="pix-copy-area">
+                <p style="font-size: 0.85rem; margin-bottom: 8px; font-weight: 500;">Ou pague utilizando a Chave Pix:</p>
+                <input type="text" class="pix-key-input" id="pix-key-input" value="COLOQUE_SUA_CHAVE_AQUI" readonly>
+                <button class="btn-copy-pix" id="btn-copy-pix">📄 Copiar Chave Pix</button>
+            </div>
         </div>
     </div>
 
@@ -314,15 +299,12 @@
     </footer>
 
     <script>
-        // 1. RASTREADOR VISUAL DO MASCOTE
         const leftPupil = document.getElementById('l-pupil');
         const rightPupil = document.getElementById('r-pupil');
-
         window.addEventListener('mousemove', (e) => {
             trackMouse(leftPupil, e.clientX, e.clientY);
             trackMouse(rightPupil, e.clientX, e.clientY);
         });
-
         function trackMouse(pupil, mouseX, mouseY) {
             const rect = pupil.parentElement.getBoundingClientRect();
             const eyeX = rect.left + rect.width / 2;
@@ -332,14 +314,11 @@
             pupil.style.transform = `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px)`;
         }
 
-        // 2. ENGENHARIA DE SOFTWARE DO CARRINHO
         const cartState = {};
-
         document.querySelectorAll('.card').forEach(card => {
             const id = card.getAttribute('data-id');
             const name = card.getAttribute('data-name');
             const price = parseFloat(card.getAttribute('data-price'));
-            
             const btnMinus = card.querySelector('.minus');
             const btnPlus = card.querySelector('.plus');
             const numDisplay = card.querySelector('.qty-num');
@@ -364,15 +343,12 @@
         function renderCart() {
             const listContainer = document.getElementById('cart-list');
             listContainer.innerHTML = '';
-            
-            let totalItems = 0;
-            let subtotal = 0;
+            let totalItems = 0; let subtotal = 0;
 
             Object.keys(cartState).forEach(id => {
                 const item = cartState[id];
                 totalItems += item.qty;
                 subtotal += item.price * item.qty;
-
                 const element = document.createElement('div');
                 element.className = 'cart-item';
                 element.innerHTML = `<span>${item.name} (x${item.qty})</span><strong>R$ ${(item.price * item.qty).toFixed(2)}</strong>`;
@@ -383,7 +359,6 @@
                 listContainer.innerHTML = '<p style="opacity: 0.5;">Aguardando suas escolhas alimentares...</p>';
             }
 
-            // Regra do Lote Gourmet: 20% OFF a partir de 5 brigadeiros
             let finalDiscount = 0;
             if (totalItems >= 5) {
                 finalDiscount = subtotal * 0.20;
@@ -394,55 +369,41 @@
 
             const checkoutTotal = subtotal - finalDiscount;
             document.getElementById('total-val').textContent = checkoutTotal.toFixed(2).replace('.', ',');
-
             window.computedGrandTotal = checkoutTotal;
             window.computedItemsCount = totalItems;
         }
 
-        // 3. WHATSAPP ENGINE
         document.getElementById('wa-order').addEventListener('click', () => {
-            if (!window.computedItemsCount || window.computedItemsCount === 0) {
-                alert('Seu lote de brigadeiros está vazio!');
-                return;
-            }
+            if (!window.computedItemsCount || window.computedItemsCount === 0) { alert('Seu lote de brigadeiros está vazio!'); return; }
             let text = 'Olá grupo! Quero fazer o pedido dos seguintes brigadeiros:\n\n';
-            Object.keys(cartState).forEach(id => {
-                text += `• ${cartState[id].name}: ${cartState[id].qty} unidades\n`;
-            });
+            Object.keys(cartState).forEach(id => text += `• ${cartState[id].name}: ${cartState[id].qty} unidades\n`);
             text += `\nTotal calculado: R$ ${window.computedGrandTotal.toFixed(2)}`;
             window.open(`https://wa.me/5551989412241?text=${encodeURIComponent(text)}`, '_blank');
         });
 
-        // 4. PIX ENGINE INTEGRADA À CHAVE OFICIAL COBRANDO VALOR DINÂMICO
         const pixModal = document.getElementById('pix-modal');
-        const qrImg = document.getElementById('qr-img-element');
+        const inputPixCopy = document.getElementById('pix-key-input');
 
         document.getElementById('pix-order').addEventListener('click', () => {
-            if (!window.computedGrandTotal || window.computedGrandTotal === 0) {
-                alert('Adicione itens ao menu antes de pagar!');
-                return;
-            }
-
-            const totalValueString = window.computedGrandTotal.toFixed(2);
-            document.getElementById('modal-value-display').textContent = `R$ ${totalValueString.replace('.', ',')}`;
-
-            // CHAVE PIX CONFIGURADA (Altere para a chave oficial do grupo quando quiser)
-            const chavePix = "51989412241"; 
-            const nomeBeneficiario = "Loucos por Brigadeiro";
-            const cidadeBeneficiario = "Porto Alegre";
-
-            // Montagem da String Padrão EMV do Pix Estático Bradesco/Bacen
-            const pixPayload = 
-                "00020101021126330014br.gov.bcb.pix0111" + chavePix +
-                "52040000530398654" + String(totalValueString.length).padStart(2, '0') + totalValueString +
-                "5802BR5921" + nomeBeneficiario.substring(0, 21) +
-                "6012" + cidadeBeneficiario.substring(0, 12) + "62070503***6304";
-
-            // Cálculo simplificado de CRC16 para APIs abertas de renderização de QRCode universal estável
-            const qrCodeApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(pixPayload)}`;
+            if (!window.computedGrandTotal || window.computedGrandTotal === 0) { alert('Adicione itens ao menu antes de pagar!'); return; }
             
-            qrImg.src = qrCodeApiUrl;
+            // Apenas atualiza o valor na tela e abre o modal. O QR code já está fixo no HTML.
+            document.getElementById('modal-value-display').textContent = `R$ ${window.computedGrandTotal.toFixed(2).replace('.', ',')}`;
             pixModal.style.display = 'flex';
+        });
+
+        document.getElementById('btn-copy-pix').addEventListener('click', () => {
+            inputPixCopy.select();
+            inputPixCopy.setSelectionRange(0, 99999); 
+            navigator.clipboard.writeText(inputPixCopy.value).then(() => {
+                const btn = document.getElementById('btn-copy-pix');
+                btn.textContent = "✓ Chave Copiada!";
+                btn.style.background = "#32B1A6";
+                setTimeout(() => {
+                    btn.textContent = "📄 Copiar Chave Pix";
+                    btn.style.background = "var(--brand-chocolate)";
+                }, 3000);
+            });
         });
 
         document.getElementById('btn-close-modal').addEventListener('click', () => pixModal.style.display = 'none');
