@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loucos por Brigadeiros | Experiência Gourmet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #F4EFEA;
+            --bg-alt: #FAF6F0;
+            --brand-chocolate: #3E231D;
+            --brand-rose: #DB9396;
+            --white: #FFFFFF;
+            --font-display: 'Playfair Display', serif;
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+            --nav-height: 90px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; background-color: var(--bg-base); color: var(--brand-chocolate); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+        body { overflow-x: hidden; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+        section { padding: 120px 0; scroll-margin-top: var(--nav-height); }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; height: var(--nav-height);
+            background-color: rgba(244, 239, 234, 0.85); backdrop-filter: blur(15px);
+            z-index: 1000; display: flex; align-items: center; border-bottom: 1px solid rgba(62, 35, 29, 0.06);
+        }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .logo { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; text-decoration: none; color: var(--brand-chocolate); }
+        .logo span { color: var(--brand-rose); font-style: italic; }
+        .nav-menu a { text-decoration: none; color: var(--brand-chocolate); margin-left: 35px; font-size: 0.9rem; font-weight: 500; opacity: 0.7; transition: 0.3s; }
+        .nav-menu a:hover { opacity: 1; color: var(--brand-rose); }
+        .btn-nav-order { background: var(--brand-chocolate); color: var(--white); padding: 12px 24px; border-radius: 50px; text-decoration: none; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; border: none; cursor: pointer; display: inline-block; transition: transform 0.2s; }
+        .btn-nav-order:hover { transform: translateY(-2px); }
+
+        /* HERO */
+        .hero { min-height: 90vh; display: flex; align-items: center; padding-top: 150px; }
+        .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 80px; align-items: center; }
+        .hero-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 3px; color: var(--brand-rose); font-weight: 600; margin-bottom: 20px; display: block; }
+        .hero h1 { font-family: var(--font-display); font-size: 4.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -2px; }
+        .hero p { font-size: 1.2rem; line-height: 1.6; opacity: 0.8; margin-bottom: 45px; max-width: 500px; }
+
+        /* MASCOTE */
+        .mascot-wrapper { position: relative; width: 280px; height: 280px; margin: 0 auto; animation: float 5s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        .brigadeiro-body { width: 250px; height: 220px; background: radial-gradient(circle at 70px 70px, #5C342C, #261310); border-radius: 63% 63% 60% 60% / 70% 70% 55% 55%; position: absolute; bottom: 20px; box-shadow: 0 30px 60px rgba(38, 19, 16, 0.2); }
+        .eye-socket { width: 35px; height: 35px; background: white; border-radius: 50%; position: absolute; top: 90px; display: flex; align-items: center; justify-content: center; }
+        .eye-left { left: 60px; } .eye-right { right: 60px; }
+        .pupil { width: 15px; height: 15px; background: #261310; border-radius: 50%; position: absolute; transition: 0.05s ease-out; }
+        .pupil::after { content: ''; width: 5px; height: 5px; background: white; border-radius: 50%; position: absolute; top: 3px; left: 3px; }
+        .smile { width: 30px; height: 15px; border: 4px solid white; border-top: 0; border-radius: 0 0 30px 30px; position: absolute; top: 125px; left: 110px; }
+
+        /* HISTÓRIA */
+        .story-section { background: var(--white); border-radius: 50px 50px 0 0; }
+        .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+        .story-title h2 { font-family: var(--font-display); font-size: 3rem; line-height: 1.2; margin-bottom: 20px; }
+        .story-content p { font-size: 1.1rem; line-height: 1.8; opacity: 0.8; margin-bottom: 25px; }
+        .signature { font-family: var(--font-display); font-style: italic; color: var(--brand-rose); font-size: 1.2rem; }
+
+        /* MENU & CART */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .card { background: var(--bg-alt); border-radius: 20px; overflow: hidden; border: 1px solid rgba(0,0,0,0.03); transition: 0.3s; display: flex; flex-direction: column; justify-content: space-between; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+        .card-img { height: 250px; background: #e2d8cf; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+        .card:hover .card-img img { transform: scale(1.05); }
+        .card-body { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .card-body h3 { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 10px; }
+        .price-box { font-weight: 600; font-size: 1.2rem; color: var(--brand-chocolate); margin-bottom: 20px; }
+        .qty-control { display: flex; align-items: center; justify-content: space-between; background: var(--white); padding: 8px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.05); }
+        .qty-btn { width: 35px; height: 35px; border: 0; background: var(--bg-base); border-radius: 8px; cursor: pointer; font-size: 1.2rem; font-weight: bold; display: flex; align-items: center; justify-content: center; }
+        .qty-btn:hover { background: #e8ded4; }
+        .qty-num { font-weight: 600; width: 30px; text-align: center; }
+
+        .cart-panel { background: var(--brand-chocolate); color: var(--white); border-radius: 30px; padding: 50px; margin-top: 80px; }
+        .cart-panel h2 { font-family: var(--font-display); font-size: 2.2rem; margin-bottom: 20px; }
+        .cart-item { display: flex; justify-content: space-between; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 1.05rem; }
+        .total-display { font-size: 2.5rem; font-family: var(--font-display); margin: 30px 0; color: var(--brand-rose); }
+        .checkout-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .btn-check { padding: 20px; border-radius: 15px; border: 0; font-weight: bold; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem; transition: transform 0.2s; }
+        .btn-check:hover { transform: translateY(-2px); }
+        .btn-wa { background: #25D366; color: white; }
+        .btn-pix { background: #32B1A6; color: white; }
+
+        /* MODAL PIX DINÂMICO */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(38, 19, 16, 0.85); backdrop-filter: blur(10px); z-index: 2000; align-items: center; justify-content: center; }
+        .modal-box { background: white; padding: 40px; border-radius: 30px; text-align: center; max-width: 450px; width: 90%; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
+        .close-modal { position: absolute; top: 20px; right: 25px; font-size: 1.8rem; cursor: pointer; opacity: 0.5; }
+        .close-modal:hover { opacity: 1; }
+        .qr-placeholder { width: 220px; height: 220px; margin: 15px auto; border: 1px solid #eee; display: flex; align-items: center; justify-content: center; border-radius: 20px; padding: 10px; background: white; }
+        .qr-placeholder img { width: 100%; height: 100%; object-fit: contain; }
+        .pix-value-tag { font-size: 2.2rem; font-weight: 600; color: #32B1A6; margin-bottom: 5px; font-family: var(--font-display); }
+        .pix-copy-area { margin-top: 20px; background: var(--bg-alt); padding: 15px; border-radius: 15px; border: 1px solid rgba(0,0,0,0.05); }
+        .pix-key-input { width: 100%; padding: 12px; font-size: 0.8rem; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 10px; text-align: center; background: white; color: #555; outline: none; }
+        .btn-copy-pix { background: var(--brand-chocolate); color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: 0.2s; width: 100%; }
+        .btn-copy-pix:hover { background: #2a1612; }
+
+        .main-footer { padding: 50px 0; text-align: center; font-size: 0.85rem; opacity: 0.5; border-top: 1px solid rgba(0,0,0,0.05); background: var(--bg-alt); }
+
+        @media (max-width: 768px) {
+            .hero-grid, .story-grid, .checkout-buttons { grid-template-columns: 1fr; text-align: center; }
+            .hero h1 { font-size: 3rem; }
+            .nav-menu { display: none; }
+            .hero-mascot { order: -1; margin-bottom: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">Loucos por <span>Brigadeiros</span></a>
+            <div class="nav-menu">
+                <a href="#historia">Apresentação</a>
+                <a href="#menu">Menu Singular</a>
+                <a href="#checkout">Meu Pedido</a>
+            </div>
+            <a href="#menu" class="btn-nav-order">Reservar Agora</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <span class="hero-label">By Vegni</span>
+                    <h1>Alquimia em forma de doce.</h1>
+                    <p>"Uma mordida e você também fica louco." Conheça nossa linha gourmet de brigadeiros exclusivos e artesanais.</p>
+                    <a href="#menu" class="btn-nav-order" style="padding: 18px 40px; font-size: 0.9rem;">Explorar Cardápio</a>
+                </div>
+                <div class="hero-mascot">
+                    <div class="mascot-wrapper">
+                        <div class="brigadeiro-body">
+                            <div class="eye-socket eye-left"><div class="pupil" id="l-pupil"></div></div>
+                            <div class="eye-socket eye-right"><div class="pupil" id="r-pupil"></div></div>
+                            <div class="smile"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="historia" class="story-section">
+            <div class="container story-grid">
+                <div class="story-title">
+                    <span class="hero-label" style="margin-bottom: 10px;">Como Começou</span>
+                    <h2>Muito mais que<br>uma sobremesa.</h2>
+                </div>
+                <div class="story-content">
+                    <p>A ideia de criar brigadeiros surgiu da vontade de oferecer doces que fossem muito mais do que apenas sobremesas comuns. Queríamos criar algo especial, criativo e, acima de tudo, inclusivo.</p>
+                    <p>Lapidamos receitas artesanais, incluindo opções sem lactose e diet (Não Diabético), para que momentos felizes pudessem ser compartilhados por todos, sem qualquer tipo de restrição. Cada unidade é um fragmento de afeto feito para encantar.</p>
+                   
+                </div>
+            </div>
+        </section>
+
+        <section id="menu">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 60px;">
+                    <span class="hero-label">O Menu Singular</span>
+                    <h2 style="font-family: var(--font-display); font-size: 3rem;">Escolha sua Indulgência</h2>
+                    <p style="opacity: 0.6; margin-top: 10px;">Desconto de 20% aplicado automaticamente ao escolher um lote de 5 ou mais unidades.</p>
+                </div>
+
+                <div class="product-grid">
+                    <div class="card" data-id="negrinho" data-name="Negrinho" data-price="2.50">
+                        <div class="card-img"><img src="negrinho.jpg" alt="Negrinho" onerror="this.src='https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=500&q=80'"></div>
+                        <div class="card-body">
+                            <h3>Negrinho</h3>
+                            <div class="price-box">R$ 2,50 <small>/un</small></div>
+                            <div class="qty-control">
+                                <button class="qty-btn minus">-</button>
+                                <span class="qty-num">0</span>
+                                <button class="qty-btn plus">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" data-id="beijinho" data-name="Beijinho" data-price="3.00">
+                        <div class="card-img"><img src="beijinho.jpg" alt="Beijinho" onerror="this.src='https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=500&q=80'"></div>
+                        <div class="card-body">
+                            <h3>Beijinho</h3>
+                            <div class="price-box">R$ 3,00 <small>/un</small></div>
+                            <div class="qty-control">
+                                <button class="qty-btn minus">-</button>
+                                <span class="qty-num">0</span>
+                                <button class="qty-btn plus">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" data-id="maracuja" data-name="Maracujá" data-price="4.00">
+                        <div class="card-img"><img src="maracuja.jpg" alt="Maracujá" onerror="this.src='https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=500&q=80'"></div>
+                        <div class="card-body">
+                            <h3>Maracujá</h3>
+                            <div class="price-box">R$ 4,00 <small>/un</small></div>
+                            <div class="qty-control">
+                                <button class="qty-btn minus">-</button>
+                                <span class="qty-num">0</span>
+                                <button class="qty-btn plus">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" data-id="semlactose" data-name="Sem Lactose" data-price="4.50">
+                        <div class="card-img"><img src="semlactose.jpg" alt="Sem Lactose" onerror="this.src='https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=500&q=80'"></div>
+                        <div class="card-body">
+                            <h3>Sem Lactose</h3>
+                            <div class="price-box">R$ 4,50 <small>/un</small></div>
+                            <div class="qty-control">
+                                <button class="qty-btn minus">-</button>
+                                <span class="qty-num">0</span>
+                                <button class="qty-btn plus">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" data-id="naodiabetico" data-name="Não Diabético" data-price="5.50">
+                        <div class="card-img"><img src="naodiabetico.jpg" alt="Não Diabético" onerror="this.src='https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=500&q=80'"></div>
+                        <div class="card-body">
+                            <h3>Não Diabético</h3>
+                            <div class="price-box">R$ 5,50 <small>/un</small></div>
+                            <div class="qty-control">
+                                <button class="qty-btn minus">-</button>
+                                <span class="qty-num">0</span>
+                                <button class="qty-btn plus">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cart-panel" id="checkout">
+                    <h2>Resumo do Pedido</h2>
+                    <div id="cart-list" style="margin-top: 20px;">
+                        <p style="opacity: 0.5;">Aguardando suas escolhas alimentares...</p>
+                    </div>
+                    <div class="total-display">Total a Pagar: R$ <span id="total-val">0,00</span></div>
+                    <p id="discount-note" style="color: var(--brand-rose); font-weight: 600; margin-bottom: 30px; display: none;">🎉 Combo Ativado: Desconto de 20% incluído no lote!</p>
+                    
+                    <div class="checkout-buttons">
+                        <button class="btn-check btn-wa" id="wa-order">Chamar no WhatsApp</button>
+                        <button class="btn-check btn-pix" id="pix-order">Pagar via Pix Agora</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal" id="pix-modal">
+        <div class="modal-box">
+            <span class="close-modal" id="btn-close-modal">&times;</span>
+            <h3 style="font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 5px;">Finalizar Pagamento</h3>
+            
+            <p style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 10px;">Escaneie o código com valor exato:</p>
+            <div class="pix-value-tag" id="modal-value-display">R$ 0,00</div>
+            
+            <div class="qr-placeholder">
+                <img id="qr-img-element" src="" alt="QR Code Pix do Pedido">
+            </div>
+            
+            <div class="pix-copy-area">
+                <p style="font-size: 0.85rem; margin-bottom: 8px; font-weight: 500;">Ou pague utilizando o Pix Copia e Cola:</p>
+                <input type="text" class="pix-key-input" id="pix-key-input" readonly>
+                <button class="btn-copy-pix" id="btn-copy-pix">📄 Copiar Chave Pix</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <p>© Loucos por Brigadeiros • Julia, Manuela, Pietro e Vinicius • Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // RASTREADOR DO MASCOTE
+        const leftPupil = document.getElementById('l-pupil');
+        const rightPupil = document.getElementById('r-pupil');
+        window.addEventListener('mousemove', (e) => {
+            trackMouse(leftPupil, e.clientX, e.clientY);
+            trackMouse(rightPupil, e.clientX, e.clientY);
+        });
+        function trackMouse(pupil, mouseX, mouseY) {
+            const rect = pupil.parentElement.getBoundingClientRect();
+            const eyeX = rect.left + rect.width / 2;
+            const eyeY = rect.top + rect.height / 2;
+            const angle = Math.atan2(mouseY - eyeY, mouseX - eyeX);
+            const dist = 6; 
+            pupil.style.transform = `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px)`;
+        }
+
+        // LÓGICA DO CARRINHO
+        const cartState = {};
+        document.querySelectorAll('.card').forEach(card => {
+            const id = card.getAttribute('data-id');
+            const name = card.getAttribute('data-name');
+            const price = parseFloat(card.getAttribute('data-price'));
+            const btnMinus = card.querySelector('.minus');
+            const btnPlus = card.querySelector('.plus');
+            const numDisplay = card.querySelector('.qty-num');
+
+            btnPlus.addEventListener('click', () => {
+                if (!cartState[id]) cartState[id] = { name, price, qty: 0 };
+                cartState[id].qty++;
+                numDisplay.textContent = cartState[id].qty;
+                renderCart();
+            });
+
+            btnMinus.addEventListener('click', () => {
+                if (cartState[id] && cartState[id].qty > 0) {
+                    cartState[id].qty--;
+                    numDisplay.textContent = cartState[id].qty;
+                    if (cartState[id].qty === 0) delete cartState[id];
+                    renderCart();
+                }
+            });
+        });
+
+        function renderCart() {
+            const listContainer = document.getElementById('cart-list');
+            listContainer.innerHTML = '';
+            
+            let totalItems = 0;
+            let subtotal = 0;
+
+            Object.keys(cartState).forEach(id => {
+                const item = cartState[id];
+                totalItems += item.qty;
+                subtotal += item.price * item.qty;
+                const element = document.createElement('div');
+                element.className = 'cart-item';
+                element.innerHTML = `<span>${item.name} (x${item.qty})</span><strong>R$ ${(item.price * item.qty).toFixed(2)}</strong>`;
+                listContainer.appendChild(element);
+            });
+
+            if (totalItems === 0) {
+                listContainer.innerHTML = '<p style="opacity: 0.5;">Aguardando suas escolhas alimentares...</p>';
+            }
+
+            let finalDiscount = 0;
+            if (totalItems >= 5) {
+                finalDiscount = subtotal * 0.20;
+                document.getElementById('discount-note').style.display = 'block';
+            } else {
+                document.getElementById('discount-note').style.display = 'none';
+            }
+
+            const checkoutTotal = subtotal - finalDiscount;
+            document.getElementById('total-val').textContent = checkoutTotal.toFixed(2).replace('.', ',');
+            window.computedGrandTotal = checkoutTotal;
+            window.computedItemsCount = totalItems;
+        }
+
+        // WHATSAPP
+        document.getElementById('wa-order').addEventListener('click', () => {
+            if (!window.computedItemsCount || window.computedItemsCount === 0) { alert('Seu lote de brigadeiros está vazio!'); return; }
+            let text = 'Olá grupo! Quero fazer o pedido dos seguintes brigadeiros:\n\n';
+            Object.keys(cartState).forEach(id => text += `• ${cartState[id].name}: ${cartState[id].qty} unidades\n`);
+            text += `\nTotal calculado: R$ ${window.computedGrandTotal.toFixed(2)}`;
+            window.open(`https://wa.me/5551989412241?text=${encodeURIComponent(text)}`, '_blank');
+        });
+
+        // ==========================================
+        // MOTOR DE GERAÇÃO PIX DINÂMICO COM CRC16
+        // ==========================================
+        function gerarPayloadPix(valor) {
+            // Dados extraídos da sua chave original
+            const chave = "60069012008"; // Sua chave
+            const nome = "JULIA AUDIBERT MENDES";
+            const cidade = "CACHOEIRINHA";
+            const txid = "***";
+
+            // Função ajudante para formatar no padrão TLV (Tag-Length-Value)
+            const f = (id, val) => id + String(val.length).padStart(2, '0') + val;
+
+            let payload = f("00", "01") + 
+                          f("01", "11") + 
+                          f("26", f("00", "br.gov.bcb.pix") + f("01", chave)) + 
+                          f("52", "0000") + 
+                          f("53", "986") +
+                          f("54", valor.toFixed(2)) + // Aqui entra o valor dinâmico!
+                          f("58", "BR") + 
+                          f("59", nome) + 
+                          f("60", cidade) + 
+                          f("62", f("05", txid)) +
+                          "6304"; // ID e Tamanho do CRC no final
+
+            // Calculadora do CRC16 (Selo de verificação exigido pelo Banco Central)
+            let crc = 0xFFFF;
+            for (let c = 0; c < payload.length; c++) {
+                crc ^= payload.charCodeAt(c) << 8;
+                for (let i = 0; i < 8; i++) {
+                    if (crc & 0x8000) crc = (crc << 1) ^ 0x1021;
+                    else crc = crc << 1;
+                }
+            }
+            const crcStr = (crc & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+            
+            return payload + crcStr; // String Copia e Cola Final Perfeita
+        }
+
+        const pixModal = document.getElementById('pix-modal');
+        const qrImg = document.getElementById('qr-img-element');
+        const inputPixCopy = document.getElementById('pix-key-input');
+
+        document.getElementById('pix-order').addEventListener('click', () => {
+            if (!window.computedGrandTotal || window.computedGrandTotal === 0) { alert('Adicione itens ao menu antes de pagar!'); return; }
+            
+            // 1. Atualiza o layout com o valor
+            document.getElementById('modal-value-display').textContent = `R$ ${window.computedGrandTotal.toFixed(2).replace('.', ',')}`;
+            
+            // 2. Gera a string Pix completa, matemática e criptograficamente válida
+            const payloadFinal = gerarPayloadPix(window.computedGrandTotal);
+            
+            // 3. Atualiza o Input de Copia e Cola
+            inputPixCopy.value = payloadFinal;
+            
+            // 4. Gera a Imagem QR dinamicamente
+            qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(payloadFinal)}`;
+            
+            pixModal.style.display = 'flex';
+        });
+
+        // BOTÃO COPIAR
+        document.getElementById('btn-copy-pix').addEventListener('click', () => {
+            inputPixCopy.select();
+            inputPixCopy.setSelectionRange(0, 99999); 
+            navigator.clipboard.writeText(inputPixCopy.value).then(() => {
+                const btn = document.getElementById('btn-copy-pix');
+                btn.textContent = "✓ Chave Copiada!";
+                btn.style.background = "#32B1A6";
+                setTimeout(() => {
+                    btn.textContent = "📄 Copiar Chave Pix";
+                    btn.style.background = "var(--brand-chocolate)";
+                }, 3000);
+            });
+        });
+
+        // FECHAR MODAL
+        document.getElementById('btn-close-modal').addEventListener('click', () => pixModal.style.display = 'none');
+        window.addEventListener('click', (e) => { if (e.target === pixModal) pixModal.style.display = 'none'; });
+    </script>
+</body>
+</html>

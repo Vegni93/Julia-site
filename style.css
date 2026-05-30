@@ -1,0 +1,342 @@
+/* =========================================
+   PALETA DE CORES DO CANVA (IDENTIDADE REAL)
+   ========================================= */
+:root {
+    --canva-pink: #EAA1A4;       /* O rosa de fundo dos slides */
+    --canva-pink-light: #FCEBEB; /* Um rosa bem suave para contraste */
+    --canva-cream: #FFF9E6;      /* O fundo creme/amarelado dos slides 2 e 9 */
+    --chocolate: #3A1F1D;        /* O marrom escuro elegante dos textos */
+    --white: #FFFFFF;
+    --sans-font: 'Helvetica Neue', Arial, sans-serif;
+    --serif-font: 'Georgia', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--sans-font);
+}
+
+body {
+    background-color: var(--white);
+    color: var(--chocolate);
+    scroll-behavior: smooth;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-padding { padding: 80px 0; }
+.bg-cream { background-color: var(--canva-cream); }
+.bg-pink-light { background-color: var(--canva-pink-light); }
+
+/* =========================================
+   NAVBAR FIXED
+   ========================================= */
+.navbar {
+    position: sticky;
+    top: 0;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--canva-pink);
+    z-index: 1000;
+    padding: 15px 0;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo {
+    font-family: var(--serif-font);
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-decoration: none;
+    color: var(--chocolate);
+}
+
+.logo span { color: var(--canva-pink); }
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--chocolate);
+    margin: 0 15px;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.nav-menu a:hover { color: var(--canva-pink); }
+
+.nav-cta {
+    text-decoration: none;
+    background-color: var(--canva-pink);
+    color: var(--white);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.nav-cta:hover { background-color: var(--chocolate); }
+
+/* =========================================
+   HERO SECTION
+   ========================================= */
+.hero {
+    background-color: var(--canva-pink);
+    color: var(--chocolate);
+    padding: 100px 0;
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-content { flex: 1; }
+
+.hero-tag {
+    background: rgba(255, 255, 255, 0.3);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-family: var(--serif-font);
+    font-size: 3.5rem;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+.slogan {
+    font-family: var(--serif-font);
+    font-style: italic;
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: var(--chocolate);
+    color: var(--white);
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(58, 31, 29, 0.2);
+    transition: transform 0.2s;
+}
+
+.btn-primary:hover { transform: scale(1.03); }
+
+.hero-image-slot {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.circle-bg {
+    width: 300px;
+    height: 300px;
+    background-color: var(--canva-cream);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.emoji-hero { font-size: 8rem; }
+
+/* =========================================
+   HISTÓRIA & IMAGENS TEMÁTICAS
+   ========================================= */
+.split-story {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
+
+.story-text h2 {
+    font-family: var(--serif-font);
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+.story-text p {
+    margin-bottom: 15px;
+    line-height: 1.7;
+    font-size: 1.05rem;
+}
+
+.story-images {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 280px;
+}
+
+.box-photo {
+    background-color: var(--white);
+    padding: 30px 20px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: bold;
+    border: 2px dashed var(--canva-pink);
+    color: var(--canva-pink);
+}
+
+/* =========================================
+   GRID DE PREÇOS
+   ========================================= */
+.section-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-header h2 {
+    font-family: var(--serif-font);
+    font-size: 2.2rem;
+}
+
+.promo-badge {
+    background-color: var(--canva-pink);
+    color: var(--white);
+    text-align: center;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    letter-spacing: 0.5px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.menu-card {
+    background-color: var(--white);
+    border: 2px solid var(--canva-pink-light);
+    border-radius: 12px;
+    padding: 25px 20px;
+    text-align: center;
+    position: relative;
+}
+
+.menu-card.highlighted {
+    border-color: var(--canva-pink);
+    background-color: var(--canva-cream);
+}
+
+.card-badge {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--canva-pink);
+    color: var(--white);
+    font-size: 0.7rem;
+    padding: 2px 10px;
+    border-radius: 10px;
+    text-transform: uppercase;
+}
+
+.menu-card h3 { font-size: 1.20rem; margin-bottom: 10px; }
+.card-price { font-size: 1.4rem; font-weight: bold; color: var(--canva-pink); }
+.card-price small { color: var(--chocolate); font-size: 0.8rem; }
+
+/* =========================================
+   QUALIDADE BLOCKS
+   ========================================= */
+.grid-two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.quality-box h3 {
+    font-family: var(--serif-font);
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--chocolate);
+}
+
+.quality-box p { line-height: 1.6; font-size: 1rem; }
+
+/* =========================================
+   CONTATO & PIX
+   ========================================= */
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.contact-info p { margin-bottom: 10px; font-size: 1.1rem; }
+
+.payment-box {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.payment-box h3 { margin-bottom: 15px; }
+
+.pix-placeholder {
+    background-color: #EFF9F9;
+    border: 2px solid #32B1A6;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.pix-logo {
+    color: #32B1A6;
+    font-weight: bold;
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
+
+.qr-code {
+    color: #666;
+    font-style: italic;
+}
+
+.grand-finale {
+    background-color: var(--chocolate);
+    color: var(--white);
+    text-align: center;
+    padding: 30px;
+    font-size: 0.9rem;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+    .hero-container, .split-story, .grid-two-columns, .contact-wrapper {
+        flex-direction: column;
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .nav-menu { display: none; }
+}   
